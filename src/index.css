@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap");
+
+@theme {
+  /* Core surfaces */
+  --color-editor-bg: #0f0f1a;
+  --color-editor-border: #1e1e32;
+  --color-surface: #0a0a14;
+  --color-surface-2: #12121e;
+  --color-surface-3: #17172a;
+  --color-surface-hover: #1a1a2e;
+  --color-preview-bg: #0d0d1a;
+
+  /* Accent palette */
+  --color-accent: #7c86ff;
+  --color-accent-dim: #1e1e38;
+  --color-accent-glow: rgba(124, 134, 255, 0.15);
+  --color-cyan: #22d3ee;
+  --color-cyan-dim: rgba(34, 211, 238, 0.12);
+
+  /* Text hierarchy */
+  --color-text-primary: #e2e2f0;
+  --color-text-secondary: #8888a8;
+  --color-text-muted: #444460;
+  --color-text-faint: #2a2a42;
+
+  /* Functional */
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+
+  --font-code: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  /* Animation tokens */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── React-live editor ─────────────────────────────────────────────────── */
+.prism-code {
+  font-family: var(--font-code) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.7 !important;
+  padding: 1.125rem 1.375rem !important;
+  background: var(--color-editor-bg) !important;
+  border-radius: 0 !important;
+  min-height: 80px;
+  caret-color: var(--color-accent);
+}
+
+.prism-code:focus-within {
+  outline: none;
+}
+
+textarea.prism-code {
+  min-height: 80px;
+}
+
+/* ─── Preview area — dot grid ────────────────────────────────────────────── */
+.preview-area {
+  background-color: var(--color-preview-bg);
+  background-image: radial-gradient(
+    circle,
+    oklch(28% 0.02 260 / 0.55) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: oklch(26% 0.02 260);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: oklch(34% 0.04 260); }
+
+/* ─── Focus rings ────────────────────────────────────────────────────────── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Sidebar active indicator ──────────────────────────────────────────── */
+.nav-item-active {
+  background: linear-gradient(90deg, var(--color-accent-glow) 0%, transparent 100%);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ─── Category divider glow ──────────────────────────────────────────────── */
+.category-divider {
+  background: linear-gradient(
+    90deg,
+    var(--color-editor-border) 0%,
+    transparent 60%
+  );
+}
+
+/* ─── Widget card hover ring ────────────────────────────────────────────── */
+.widget-frame {
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.widget-frame:hover {
+  border-color: oklch(28% 0.06 260);
+  box-shadow: 0 0 0 1px oklch(28% 0.06 260 / 0.5),
+              0 8px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Playground copy button animation ──────────────────────────────────── */
+.copy-btn {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Variant tab transitions ────────────────────────────────────────────── */
+.variant-tab {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.variant-tab-active {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #9b86ff 100%);
+  box-shadow: 0 0 12px var(--color-accent-glow),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ─── Sidebar nav item transitions ──────────────────────────────────────── */
+.sidebar-item {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-left-color var(--duration-fast) var(--ease-out);
+}
+
+/* ─── Empty state fade-in ────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+  animation: fadeIn var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* ─── Section stagger ────────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Syntax highlighting tweaks ────────────────────────────────────────── */
+.token.keyword { color: #c792ea !important; }
+.token.string  { color: #c3e88d !important; }
+.token.number  { color: #f78c6c !important; }
+.token.comment { color: #546e7a !important; font-style: italic !important; }
+.token.function { color: #82aaff !important; }
+.token.tag .token.tag { color: #f07178 !important; }
+.token.attr-name { color: #ffcb6b !important; }
+.token.attr-value { color: #c3e88d !important; }
